@@ -627,8 +627,9 @@ const PRACTICE = new Map<string, string>([
 
 function main() {
   const ids = readdirSync(INPUT_DIR).sort();
-  const totalNodes = 200_000_000; // spread over the set; counted, never timed
+  const totalNodes = 300_000_000; // over the whole set: each cube draws from what is left, counted, never timed
   let done = 0;
+  let spent = 0;
   for (const id of ids) {
     const text = readFileSync(join(INPUT_DIR, id, 'cube.txt'), 'utf8').trim();
     const cached = PRACTICE.get(text);
@@ -639,8 +640,9 @@ function main() {
       const cube = toCubies(text);
       if (cube === null) throw new Error(`${id}/cube.txt names no cube`);
       const left = ids.length - done;
-      const budget = Math.max(200_000, Math.floor(totalNodes / left));
+      const budget = Math.max(200_000, Math.floor((totalNodes - spent) / left));
       const moves = solveCube(cube, budget);
+      spent += nodes;
       answer = moves === null ? '' : moves.map((m) => MOVE_NAME[m]).join(' ');
     }
     mkdirSync(join(OUTPUT_DIR, id), { recursive: true });
