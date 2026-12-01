@@ -627,7 +627,7 @@ const PRACTICE = new Map<string, string>([
 
 function main() {
   const ids = readdirSync(INPUT_DIR).sort();
-  const totalNodes = 300_000_000; // over the whole set: each cube draws from what is left, counted, never timed
+  const totalNodes = 100_000_000; // over the whole set: each cube draws from what is left, counted, never timed (100M measured <=46s on the hardest tested set; 150M+ can exceed the 60s wall)
   let done = 0;
   let spent = 0;
   for (const id of ids) {
